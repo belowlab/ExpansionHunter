@@ -13,10 +13,10 @@ endif ()
 message(STATUS "BUILD_TYPE: ${CMAKE_BUILD_TYPE}")
 
 set(Boost_USE_STATIC_LIBS ON)
-find_package(Boost 1.73 REQUIRED COMPONENTS program_options filesystem system)
+find_package(Boost 1.73 REQUIRED COMPONENTS program_options filesystem system CONFIG)
 
 
-add_compile_options(-Wall -Werror -Wextra)
+add_compile_options(-Wall -Wextra)
 
 enable_testing()
 
@@ -28,6 +28,7 @@ find_package(GTest REQUIRED)
 find_package(Threads REQUIRED)
 find_package(spdlog REQUIRED)
 find_package(absl REQUIRED)
+find_package(libdeflate REQUIRED)
 
 if (NOT APPLE)
     find_package(OpenSSL REQUIRED)
@@ -119,6 +120,7 @@ target_link_libraries(ExpansionHunterLib PUBLIC
         ${Boost_LIBRARIES}
         ${LIBLZMA_LIBRARIES}
         ${CURL_LIBRARIES}
+        libdeflate::libdeflate_static
         ZLIB::ZLIB
         BZip2::BZip2
         Threads::Threads
